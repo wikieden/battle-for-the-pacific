@@ -2,12 +2,12 @@
 
 受 [jiangshan-map（江山时序）](https://github.com/DeanChensj/jiangshan-map) 启发的太平洋战争互动地图，代码与数据均为独立编写。
 
-**在线体验 → https://wikieden.github.io/jizhan-taipingyang/**
+**在线体验 → https://wikieden.github.io/battle-for-the-pacific/**
 
-- 中文：https://wikieden.github.io/jizhan-taipingyang/?lang=zh
-- 日本語：https://wikieden.github.io/jizhan-taipingyang/?lang=ja
-- English：https://wikieden.github.io/jizhan-taipingyang/?lang=en
-- 直达中途岛「命运的五分钟」：https://wikieden.github.io/jizhan-taipingyang/?battle=midway&step=4
+- 中文：https://wikieden.github.io/battle-for-the-pacific/?lang=zh
+- 日本語：https://wikieden.github.io/battle-for-the-pacific/?lang=ja
+- English：https://wikieden.github.io/battle-for-the-pacific/?lang=en
+- 直达中途岛「命运的五分钟」：https://wikieden.github.io/battle-for-the-pacific/?battle=midway&step=4
 
 ## 功能
 
