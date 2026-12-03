@@ -1,4 +1,4 @@
-/* 太平洋时序 · 交互地图 */
+/* 激战太平洋 · 交互地图 */
 (function () {
   const PW = window.PW;
   const I18N = window.I18N;

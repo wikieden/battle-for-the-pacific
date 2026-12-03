@@ -1,4 +1,4 @@
-/* 太平洋时序 · 多语言（中文 / 日本語 / English）
+/* 激战太平洋 · 多语言（中文 / 日本語 / English）
  * 语言优先级：URL ?lang= → 本地记忆 → 浏览器语言 → English
  * 内容翻译在 js/i18n/*.js（window.PW_I18N[lang]），此文件负责界面文字、日期格式，并在 app.js 运行前把译文套用到数据上。
  */
@@ -24,8 +24,8 @@
   /* ---------- 界面文字 ---------- */
   const UI = {
     zh: {
-      title: '太平洋时序 · 太平洋战争互动地图 1941—1945', desc: '拖动时间轴，逐日查看1941—1945年太平洋战争的态势演变、海战流程、战役地点与人物足迹。',
-      logo: '太平洋时序', sub: 'Atlas of the Pacific War · 1941—1945',
+      title: '激战太平洋 · 太平洋战争互动地图 1941—1945', desc: '拖动时间轴，逐日查看1941—1945年太平洋战争的态势演变、海战流程、战役地点与人物足迹。',
+      logo: '激战太平洋', sub: 'Atlas of the Pacific War · 1941—1945',
       searchPh: '搜索人物、地点、战役……（/）', battlesBtn: '⚓ 海战', battlesBtnTitle: '美日舰队海战与战役流程',
       narrate: '🔈 解说', narrateTitle: '语音解说', layers: '图层 ▾',
       l_perimeter: '日本控制圈', l_ghost: '上一阶段控制圈（虚线）', l_events: '战事标记', l_places: '地点', l_labels: '地名与海域', l_graticule: '经纬网',
@@ -49,8 +49,8 @@
       langLabel: '语言'
     },
     ja: {
-      title: '太平洋時序 · 太平洋戦争インタラクティブ地図 1941—1945', desc: 'タイムラインをドラッグして、1941〜1945年の太平洋戦争の戦況、海戦の経過、戦場と人物の足跡を一日ごとにたどる。',
-      logo: '太平洋時序', sub: 'Atlas of the Pacific War · 1941—1945',
+      title: '激闘太平洋 · 太平洋戦争インタラクティブ地図 1941—1945', desc: 'タイムラインをドラッグして、1941〜1945年の太平洋戦争の戦況、海戦の経過、戦場と人物の足跡を一日ごとにたどる。',
+      logo: '激闘太平洋', sub: 'Atlas of the Pacific War · 1941—1945',
       searchPh: '人物・地名・戦いを検索…（/）', battlesBtn: '⚓ 海戦', battlesBtnTitle: '日米艦隊の海戦と戦闘の経過',
       narrate: '🔈 音声', narrateTitle: '音声ナレーション', layers: 'レイヤー ▾',
       l_perimeter: '日本の勢力圏', l_ghost: '前段階の勢力圏（破線）', l_events: '戦闘マーカー', l_places: '地点', l_labels: '地名・海域名', l_graticule: '経緯線',
@@ -74,8 +74,8 @@
       langLabel: '言語'
     },
     en: {
-      title: 'Pacific Chronicle · Interactive Atlas of the Pacific War 1941–1945', desc: 'Drag the timeline to follow the Pacific War day by day: the shifting front, step-by-step naval battles, key places and the paths of commanders.',
-      logo: 'Pacific Chronicle', sub: 'Atlas of the Pacific War · 1941–1945',
+      title: 'Battle for the Pacific · Interactive Atlas of the Pacific War 1941–1945', desc: 'Drag the timeline to follow the Pacific War day by day: the shifting front, step-by-step naval battles, key places and the paths of commanders.',
+      logo: 'Battle for the Pacific', sub: 'Atlas of the Pacific War · 1941–1945',
       searchPh: 'Search people, places, battles… (/)', battlesBtn: '⚓ Battles', battlesBtnTitle: 'US–Japan fleet actions, step by step',
       narrate: '🔈 Narrate', narrateTitle: 'Voice narration', layers: 'Layers ▾',
       l_perimeter: 'Japanese perimeter', l_ghost: 'Previous perimeter (dashed)', l_events: 'Battle markers', l_places: 'Places', l_labels: 'Names & seas', l_graticule: 'Graticule',
