@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>太平洋时序 · 太平洋战争互动地图 1941—1945</title>
+  <meta name="description" content="拖动时间轴，逐日查看1941—1945年太平洋战争的态势演变、海战流程、战役地点与人物足迹。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3eee4'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23b5452f' stroke-width='2.5'/%3E%3Cpath d='M16 4v24M4 16h24' stroke='%232b2622' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+<div id="shell">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo" data-i18n="logo">太平洋时序</span>
+      <span class="sub" data-i18n="sub">Atlas of the Pacific War · 1941—1945</span>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="search" type="search" placeholder="搜索人物、地点、战役……（/）" data-i18n-attr="placeholder:searchPh" autocomplete="off">
+      <div id="results" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button id="battles-btn" class="pill accent" data-i18n="battlesBtn" data-i18n-attr="title:battlesBtnTitle">⚓ 海战</button>
+      <button id="narrate" class="pill" data-i18n="narrate" data-i18n-attr="title:narrateTitle">🔈 解说</button>
+      <div class="layers-wrap">
+        <button id="layers-btn" class="pill" data-i18n="layers">图层 ▾</button>
+        <div id="layers-menu" hidden>
+          <label><input type="checkbox" name="perimeter"> <span data-i18n="l_perimeter">日本控制圈</span></label>
+          <label><input type="checkbox" name="ghost"> <span data-i18n="l_ghost">上一阶段控制圈（虚线）</span></label>
+          <label><input type="checkbox" name="events"> <span data-i18n="l_events">战事标记</span></label>
+          <label><input type="checkbox" name="places"> <span data-i18n="l_places">地点</span></label>
+          <label><input type="checkbox" name="labels"> <span data-i18n="l_labels">地名与海域</span></label>
+          <label><input type="checkbox" name="graticule"> <span data-i18n="l_graticule">经纬网</span></label>
+        </div>
+      </div>
+      <select id="lang-select" class="pill lang" data-i18n-attr="aria-label:langLabel;title:langLabel">
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="map-wrap">
+      <svg id="map" role="img" aria-label="太平洋战争态势地图" data-i18n-attr="aria-label:mapAria"></svg>
+      <div id="date-card" aria-live="polite"></div>
+      <div id="legend">
+        <div class="lg-title"><span data-i18n="legendTitle">势力</span> <small data-i18n="legendHint">悬停高亮 · 点击查看</small></div>
+        <ul id="legend-list"></ul>
+        <div class="lg-keys">
+          <span><i class="k-perim"></i><b data-i18n="k_perim">日本控制圈</b></span><span><i class="k-ghost"></i><b data-i18n="k_ghost">上一阶段</b></span>
+          <span><i class="k-ev"></i><b data-i18n="k_ev">近期战事</b></span>
+        </div>
+        <div class="lg-note" data-i18n="legendNote">边界为示意性近似</div>
+      </div>
+      <button id="reset" class="pill floating" data-i18n="reset">⟲ 复位</button>
+      <div id="tip" hidden></div>
+    </div>
+    <aside id="panel">
+      <button id="sheet-toggle" aria-label="展开面板" data-i18n-attr="aria-label:sheet"><span></span></button>
+      <div id="panel-body"></div>
+    </aside>
+  </main>
+
+  <footer id="timeline">
+    <div class="controls">
+      <button id="prev" class="icon" aria-label="上一事件" data-i18n-attr="aria-label:prevEv;title:prevEv">⏮</button>
+      <button id="play" class="icon play" aria-label="播放" data-i18n-attr="aria-label:play;title:play"><span></span></button>
+      <button id="next" class="icon" aria-label="下一事件" data-i18n-attr="aria-label:nextEv;title:nextEv">⏭</button>
+      <button id="speed" class="icon speed" data-i18n-attr="title:speed">1×</button>
+    </div>
+    <div id="track">
+      <div id="track-segs"></div>
+      <div id="track-ticks"></div>
+      <div id="thumb"><span id="thumb-label"></span></div>
+    </div>
+    <input id="date-input" type="date" min="1941-11-26" max="1945-10-31" aria-label="跳转日期" data-i18n-attr="aria-label:jumpDate">
+  </footer>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/battles.js?v=7"></script>
+<script src="js/battles2.js?v=7"></script>
+<script src="js/i18n/en.js?v=7"></script>
+<script src="js/i18n/en-battles.js?v=7"></script>
+<script src="js/i18n/ja.js?v=7"></script>
+<script src="js/i18n/ja-battles.js?v=7"></script>
+<script src="js/i18n.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+</body>
+</html>
