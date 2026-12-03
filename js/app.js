@@ -579,6 +579,7 @@
         <div><time>${zhShort(ph.day)}${ph.tm ? ' ' + ph.tm : ''}</time><b>${ph.t}</b><p>${ph.x}</p></div></li>`).join('')}</ol>
       <div class="b-legend"><span><i class="l-us"></i>${t('lg_us')}</span><span><i class="l-jp"></i>${t('lg_jp')}</span><span>${t('lg_strike')}</span><span><b class="x">✕</b>${t('lg_sunk')}</span><span><b class="star">★</b>${t('lg_hit')}</span><span><b class="fl">⚑</b></span></div>
       <section class="p-snap"><h3>${t('meaning')}</h3><p>${b.meaning}</p></section>
+      ${window.DAMAGE ? window.DAMAGE.cards(b.id) : ''}
       ${b.oob ? `<details class="b-oob" open><summary>${t('oob')} <small>${t('oobNote')}</small></summary>
         ${['us', 'jp'].map((s) => `<div class="oob-side"><h4 style="color:${BCOL[s]}">${s === 'us' ? t('sideUS') : t('sideJP')}</h4>
           <dl>${b.oob[s].map(([g, ships]) => `<dt>${g}</dt><dd>${ships.split(/([、；，,;]\s*)/).map((seg) => (seg.includes('✝') ? `<s>${seg}</s>` : seg)).join('')}</dd>`).join('')}</dl></div>`).join('')}
@@ -636,6 +637,8 @@
     }
   }
   panelBody.addEventListener('click', (ev) => {
+    const sh = ev.target.closest('[data-ship]');
+    if (sh) { stopBattleTour(); window.DAMAGE.open(sh.dataset.ship); return; }
     const bt = ev.target.closest('[data-battle]');
     if (bt) { ev.stopPropagation(); openBattle(BATTLES.find((b) => b.id === bt.dataset.battle)); return; }
     const bp = ev.target.closest('[data-bphase]');
@@ -1029,6 +1032,8 @@
       if (state.panel === 'faction') u.set('faction', state.faction);
       if (state.panel === 'battle') { u.set('battle', state.battle.id); u.set('step', state.phase + 1); }
       if (I18N.fromURL) u.set('lang', LANG);
+      const cur = new URLSearchParams(location.search).get('ship');
+      if (cur) u.set('ship', cur);
       history.replaceState(null, '', '?' + u.toString());
     }, 250);
   }
@@ -1039,7 +1044,11 @@
     const pe = PERSONS.find((p) => p.id === u.get('person'));
     const fa = u.get('faction');
     const bt = BATTLES.find((b) => b.id === u.get('battle'));
-    if (bt) setTimeout(() => openBattle(bt, (+u.get('step') || 1) - 1), 50);
+    const shipId = u.get('ship');
+    const shipData = shipId && window.DAMAGE && window.DAMAGE.SHIPS.find((s) => s.id === shipId);
+    const btFromShip = shipData ? BATTLES.find((b) => b.id === shipData.battle) : null;
+    if (shipData) setTimeout(() => window.DAMAGE.open(shipId), 400);
+    if (bt || btFromShip) setTimeout(() => openBattle(bt || btFromShip, (+u.get('step') || 1) - 1), 50);
     else if (u.get('battles') !== null) setTimeout(openBattles, 50);
     else if (pl) setTimeout(() => openPlace(pl), 50);
     else if (pe) setTimeout(() => openPerson(pe), 50);

@@ -22,7 +22,7 @@
     '企业、大黄蜂 116架': 'Enterprise & Hornet · 116', '约克城 35架': 'Yorktown · 35', '麦克拉斯基俯冲轰炸机': 'McClusky\'s dive-bombers', '莱斯利 VB-3': 'Leslie\'s VB-3',
     '赤城（次日自沉）': 'Akagi (scuttled next day)', '加贺': 'Kaga', '苍龙': 'Sōryū', '飞龙': 'Hiryū', '飞龙机群': 'Hiryū\'s aircraft', '企业号 24架': 'Enterprise · 24',
     '约克城（弃舰）': 'Yorktown (abandoned)', '飞龙（山口多闻殉舰）': 'Hiryū (Yamaguchi goes down with her)', '日军撤退': 'Japanese withdraw', '第16特混舰队追击': 'TF 16 pursues',
-    '三隈（6月6日）': 'Mikuma (June 6)', '约克城、哈曼（6月7日）': 'Yorktown, Hammann (June 7)',
+    '三隈（6月6日）': 'Mikuma (June 6)', '哈曼（6月6日）、约克城（6月7日）': 'Hammann (Jun 6), Yorktown (Jun 7)',
     // Savo
     '第八舰队（5重巡、2轻巡、1驱逐）': 'Eighth Fleet (5 CA, 2 CL, 1 DD)', '南群（堪培拉、芝加哥）': 'Southern group (Canberra, Chicago)', '北群（文森斯、昆西、阿斯托利亚）': 'Northern group (Vincennes, Quincy, Astoria)',
     '登陆船队（伦加角）': 'Transports (Lunga Point)', '雷达哨舰（未发现日舰）': 'Radar pickets (miss the Japanese)', '第八舰队': 'Eighth Fleet', '堪培拉（瘫痪）': 'Canberra (crippled)', '芝加哥（中雷）': 'Chicago (torpedoed)',
@@ -140,7 +140,7 @@
         ['US carriers launch', 'Spruance caught the Japanese recovering and refuelling and launched everything early. The squadrons lost touch and arrived piecemeal: all 15 planes of Torpedo 8 were shot down and only George Gay survived. But the torpedo attacks pulled the Zeros down to sea level. The submarine Nautilus also penetrated the screen; the destroyer Arashi stayed behind to hunt her — and her wake as she raced to rejoin became McClusky\'s signpost.'],
         ['Five fateful minutes', 'Following Arashi\'s wake, Enterprise\'s McClusky found the carriers and dived almost simultaneously with Leslie\'s squadron from Yorktown. Hangars full of fuelled, armed aircraft turned Akagi, Kaga and Sōryū into blazing wrecks within five or six minutes.'],
         ['Hiryū strikes back', 'The surviving Hiryū under Yamaguchi Tamon launched twice, hitting Yorktown with three bombs and two torpedoes; she was abandoned. At 17:00 Enterprise\'s dive-bombers found Hiryū and hit her four times. She was scuttled next morning; Yamaguchi and Captain Kaku Tomeo went down with her.'],
-        ['Yamamoto withdraws', 'Yamamoto cancelled the Midway operation. Spruance pulled east at night to avoid a battleship night action, then pursued and sank the heavy cruiser Mikuma. The crippled Yorktown under tow was sunk on 7 June by I-168, along with the destroyer Hammann.']
+        ['Yamamoto withdraws', 'Yamamoto cancelled the Midway operation. Spruance pulled east at night to avoid a battleship night action, then pursued and sank the heavy cruiser Mikuma. On 6 June I-168 torpedoed the crippled Yorktown under tow; the destroyer Hammann alongside sank at once, and Yorktown finally rolled over and sank early on 7 June.']
       ]
     },
     savo: {
